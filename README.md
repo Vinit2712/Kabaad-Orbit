@@ -72,3 +72,13 @@ docs/             write-up
 ## Known limitations
 
 No search or wishlist. Addresses are not saved across refreshes. No automated tests yet. See the write-up for what I'd do next.
+
+## Screenshots
+
+| Screen | Mobile | Desktop |
+|---|---|---|
+| Listing | ![](docs/screenshots/1-listing-mobile.png) | ![](docs/screenshots/1-listing-desktop.png) |
+| Bag | ![](docs/screenshots/2-bag-mobile.png) | ![](docs/screenshots/2-bag-desktop.png) |
+| Coupons | ![](docs/screenshots/3-coupons-mobile.png) | ![](docs/screenshots/3-coupons-desktop.png) |
+| Checkout | ![](docs/screenshots/4-checkout-mobile.png) | ![](docs/screenshots/4-checkout-desktop.png) |
+| Success | ![](docs/screenshots/5-success-mobile.png) | ![](docs/screenshots/5-success-desktop.png) |
