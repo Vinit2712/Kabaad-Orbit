@@ -1,40 +1,29 @@
 # Thought process
 
-## Design direction
+## What I wanted it to look like
 
-The brief asked for something that doesn't look like a template, so I picked a store with a strong visual world: a salvage yard that sells space junk. Everything borrows from that world:
+The brief said not to make something that looks like every other AI dashboard, so I picked a store with its own look: a salvage yard that sells space junk. Product cards are styled like hang-tags, with a hole punched in the corner and a hard shadow. The yellow-and-black hazard stripe only shows up in two places, the header and the free-delivery bar, so it doesn't take over the page. Headings use a heavy, condensed Archivo. Colours are navy, grey and yellow, and orange is kept for discounts and errors.
 
-- **Hang-tags.** Product cards look like price tags, with a punched hole, a hard offset shadow and a heavy ink border. Nothing is rounded or soft.
-- **Hazard stripes, used twice only.** On the header edge and on the free-delivery progress bar. Keeping it to those two places stops it becoming wallpaper.
-- **Type.** Archivo at a condensed width and heavy weight for headings, regular width for body text.
-- **Palette.** Ink navy, hull grey, signal yellow for actions, and a flare orange used only for discounts and errors.
-- **Product art.** Generated SVG silhouettes in each product's colours, so the build has no image dependencies and loads instantly.
+I didn't use photos. The product images are simple SVG shapes in each product's colours. It loads fast and looks consistent, but real photos would sell the products better.
 
-## Key decisions
+## Decisions I made
 
-1. **Vanilla JS, no framework.** The app is small enough to read in one sitting, deploys anywhere and has no build step. The cost is manual re-rendering, which I handled by re-rendering whole screens and updating only the parts that matter on the checkout form, so typing doesn't lose focus.
-2. **One source of truth for money.** `T()` in `js/state.js` computes MRP, discount, coupon, delivery and payable. The bag, coupons and checkout screens all read it, so totals can't drift apart.
-3. **Coupons are re-checked on every calculation.** If the bag changes and the coupon no longer qualifies, it's removed with a message. Minimums and free delivery both use the item total before the coupon, which I picked so a coupon can't push the order below the free-delivery line.
-4. **Hash routing.** `#/bag`, `#/checkout` and so on mean refresh and the browser back button work without a router library.
-5. **Persistence.** Bag and coupon are saved in `localStorage` inside try/catch. Card details are held in memory only and never written anywhere.
-6. **Checkout validation.** The Pay button enables only when the chosen method is valid. Choosing a UPI app and typing a UPI ID clear each other. A `busy` flag blocks double taps. `fail@upi` exercises the failure and retry path.
-7. **Accessibility basics.** Labelled inputs, visible focus, 44px tap targets, live regions for toasts and errors, native `<dialog>` for the variant picker, and reduced-motion support.
+- **Plain HTML, CSS and JavaScript.** No framework or build step. The app is small, so I wanted it easy to read, easy to deploy and easy to explain line by line. The downside is that I redraw screens by hand instead of letting a framework do it.
+- **All the money maths is in one function**, `T()` in `js/state.js`. The bag, coupons and checkout screens all use it, so the totals can't disagree with each other.
+- **Coupons get re-checked every time the total is calculated.** If someone removes an item and drops below the minimum, the coupon is taken off and they get a message. I measure both the coupon minimum and free delivery on the item total before the coupon, so a coupon can't push an order under the free-delivery line.
+- **The bag survives a refresh** using localStorage, and the screens use hash routes like `#/bag`, so refresh and the back button work. Card details are never saved anywhere.
+- **Checkout:** the Pay button stays disabled until the chosen method is valid, and a flag stops double taps. Typing `fail@upi` as the UPI ID shows a failed payment so you can test the retry.
+- **Accessibility basics:** labelled inputs, visible focus, big tap targets, and the variant picker uses the built-in dialog element.
 
 ## Trade-offs
 
-- Generated SVG art is quick and consistent but is not photography. Real images would sell the products better.
-- Whole-screen re-rendering is simple but would not scale to a bigger app.
-- Addresses added in checkout live in memory only.
-- I skipped nice-to-haves like search, wishlist and saved cards to finish the must-haves first.
+I focused on the must-haves and skipped search, wishlist and saved cards. Addresses added at checkout are lost on refresh. There are no automated tests yet.
 
-## What I'd improve with more time
+## What I'd do next
 
-- Unit tests for the pricing and coupon rules, since that is where the bugs hurt most.
-- Real product photos with an image swipe, plus search and a wishlist.
-- Saved (masked) cards, a delivery slot picker and remembering the last address.
-- Rebuild in React or Svelte with typed state once the app grows past five screens.
-- A screen-reader pass and stronger focus management when screens change.
+First, unit tests for the pricing and coupon rules, because that's where a bug would cost the most. Then real product photos with image swipe, search and a wishlist, saved cards and a delivery slot picker. If the app grew, I'd move it to React or Svelte.
 
-## How AI was used
+## How I used AI
 
-Claude (Anthropic's AI assistant) wrote the code from the brief. I directed the work, reviewed the result, tested each flow, and deployed it. The code is split into small files by screen so it is easy to follow, and I can walk through any part of it and explain the reasons behind these decisions on the review call.
+I built this with Claude. It wrote the code from the assignment brief. I gave it the brief, picked the direction, tested the full flow myself, and put it on GitHub and Vercel. I split the code into small files, one per screen, so it's easy to follow, and I can walk through any part on the review call.
+
