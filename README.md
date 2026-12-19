@@ -2,7 +2,7 @@
 
 A five-screen mock shopping flow for a store that sells salvaged space junk: **listing → bag → coupons → checkout → success**. Built for the Quickeee Software Development Intern engineering assignment. There is no backend and every payment is mocked.
 
-- Live: [LIVE_LINK]
+- Live: https://kabaad-orbit.vercel.app
 - Demo video (1–2 min): [VIDEO_LINK]
 - Write-up: [docs/THOUGHT_PROCESS.md](docs/THOUGHT_PROCESS.md)
 
